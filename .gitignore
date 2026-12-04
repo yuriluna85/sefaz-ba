@@ -5,3 +5,8 @@ __pycache__/
 .idea/
 .vscode/
 progress.json
+
+# Segredos locais: nunca versionar
+.env
+.env.*
+!.env.example

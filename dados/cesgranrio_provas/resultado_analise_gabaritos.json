@@ -1,0 +1,769 @@
+{
+ "amostra": {
+  "segmentos": 24,
+  "respostas_validas": 906,
+  "anuladas_excluidas": 14,
+  "cnu_segmentos": 10,
+  "bndes_segmentos": 14
+ },
+ "frequencia_global": {
+  "A": 175,
+  "B": 179,
+  "C": 192,
+  "D": 182,
+  "E": 178
+ },
+ "frequencia_global_pct": {
+  "A": 19.32,
+  "B": 19.76,
+  "C": 21.19,
+  "D": 20.09,
+  "E": 19.65
+ },
+ "qui2_uniformidade_global": {
+  "qui2": 0.943,
+  "p_valor": 0.9184
+ },
+ "por_fonte": {
+  "CNU 2024": {
+   "A": 87,
+   "B": 81,
+   "C": 96,
+   "D": 79,
+   "E": 79
+  },
+  "BNDES 2024": {
+   "A": 88,
+   "B": 98,
+   "C": 96,
+   "D": 103,
+   "E": 99
+  }
+ },
+ "equilibrio_intra_segmento": {
+  "dispersao_media_observada": 2.482,
+  "dispersao_media_se_fosse_aleatorio": 4.021,
+  "p_valor_mais_equilibrado_que_acaso": 0.001
+ },
+ "repeticao_consecutiva": {
+  "pares_iguais": 145,
+  "pares_total": 869,
+  "proporcao": 0.1669,
+  "esperado_acaso": 0.2,
+  "p_valor_binomial": 0.0139
+ },
+ "estrategia_chute": {
+  "acuracia_1.0_menor_real": {
+   "1": {
+    "taxa_acerto": 0.2444,
+    "erro_padrao": 0.0078,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.2386,
+    "erro_padrao": 0.0044,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.2278,
+    "erro_padrao": 0.0033,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.2219,
+    "erro_padrao": 0.0024,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_1.0_menor_controle_aleatorio": {
+   "1": {
+    "taxa_acerto": 0.2007,
+    "erro_padrao": 0.0073,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.2002,
+    "erro_padrao": 0.0042,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.1951,
+    "erro_padrao": 0.0032,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.1967,
+    "erro_padrao": 0.0023,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_1.0_deficit_real": {
+   "1": {
+    "taxa_acerto": 0.2358,
+    "erro_padrao": 0.0077,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.2203,
+    "erro_padrao": 0.0044,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.2216,
+    "erro_padrao": 0.0034,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.2133,
+    "erro_padrao": 0.0024,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_1.0_deficit_controle_aleatorio": {
+   "1": {
+    "taxa_acerto": 0.1925,
+    "erro_padrao": 0.0072,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.1963,
+    "erro_padrao": 0.0041,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.1994,
+    "erro_padrao": 0.0033,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.2035,
+    "erro_padrao": 0.0023,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_0.8_menor_real": {
+   "1": {
+    "taxa_acerto": 0.2345,
+    "erro_padrao": 0.0077,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.2194,
+    "erro_padrao": 0.0043,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.2224,
+    "erro_padrao": 0.0033,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.2186,
+    "erro_padrao": 0.0024,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_0.8_menor_controle_aleatorio": {
+   "1": {
+    "taxa_acerto": 0.1944,
+    "erro_padrao": 0.0072,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.2039,
+    "erro_padrao": 0.0042,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.2007,
+    "erro_padrao": 0.0033,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.1986,
+    "erro_padrao": 0.0023,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_0.8_deficit_real": {
+   "1": {
+    "taxa_acerto": 0.2232,
+    "erro_padrao": 0.0076,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.217,
+    "erro_padrao": 0.0042,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.2183,
+    "erro_padrao": 0.0034,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.2089,
+    "erro_padrao": 0.0024,
+    "simulacoes": 2898
+   }
+  },
+  "acuracia_0.8_deficit_controle_aleatorio": {
+   "1": {
+    "taxa_acerto": 0.1951,
+    "erro_padrao": 0.0072,
+    "simulacoes": 3024
+   },
+   "3": {
+    "taxa_acerto": 0.1958,
+    "erro_padrao": 0.0041,
+    "simulacoes": 3024
+   },
+   "5": {
+    "taxa_acerto": 0.1973,
+    "erro_padrao": 0.0033,
+    "simulacoes": 3024
+   },
+   "10": {
+    "taxa_acerto": 0.1997,
+    "erro_padrao": 0.0023,
+    "simulacoes": 2898
+   }
+  },
+  "caderno_completo_bndes_acuracia_1.0_menor": {
+   "1": {
+    "taxa_acerto": 0.1622,
+    "erro_padrao": 0.0067,
+    "simulacoes": 3003
+   },
+   "3": {
+    "taxa_acerto": 0.1554,
+    "erro_padrao": 0.0037,
+    "simulacoes": 3003
+   },
+   "5": {
+    "taxa_acerto": 0.1576,
+    "erro_padrao": 0.003,
+    "simulacoes": 3003
+   },
+   "10": {
+    "taxa_acerto": 0.1524,
+    "erro_padrao": 0.0022,
+    "simulacoes": 3003
+   }
+  },
+  "so_CNU_2024_acuracia_1.0_menor": {
+   "1": {
+    "taxa_acerto": 0.2977,
+    "erro_padrao": 0.0083,
+    "simulacoes": 3010
+   },
+   "3": {
+    "taxa_acerto": 0.2683,
+    "erro_padrao": 0.0044,
+    "simulacoes": 3010
+   },
+   "5": {
+    "taxa_acerto": 0.2542,
+    "erro_padrao": 0.0032,
+    "simulacoes": 3010
+   },
+   "10": {
+    "taxa_acerto": 0.2483,
+    "erro_padrao": 0.0023,
+    "simulacoes": 2709
+   }
+  },
+  "so_CNU_2024_equilibrio": {
+   "dispersao_media_observada": 1.996,
+   "p_valor_mais_equilibrado_que_acaso": 0.004
+  },
+  "so_BNDES_2024_acuracia_1.0_menor": {
+   "1": {
+    "taxa_acerto": 0.204,
+    "erro_padrao": 0.0073,
+    "simulacoes": 3010
+   },
+   "3": {
+    "taxa_acerto": 0.2096,
+    "erro_padrao": 0.0044,
+    "simulacoes": 3010
+   },
+   "5": {
+    "taxa_acerto": 0.2045,
+    "erro_padrao": 0.0034,
+    "simulacoes": 3010
+   },
+   "10": {
+    "taxa_acerto": 0.2067,
+    "erro_padrao": 0.0025,
+    "simulacoes": 3010
+   }
+  },
+  "so_BNDES_2024_equilibrio": {
+   "dispersao_media_observada": 2.83,
+   "p_valor_mais_equilibrado_que_acaso": 0.0423
+  }
+ },
+ "cnu_versoes_mesmo_bloco": [
+  {
+   "segmento": "BLOCO 4 – TRABALHO E SAÚDE DO SERVIDOR – CONHECIMENTOS GERAIS – MANHÃ –",
+   "contagens": {
+    "2": {
+     "A": 6,
+     "B": 3,
+     "C": 3,
+     "D": 6,
+     "E": 2
+    },
+    "3": {
+     "A": 3,
+     "B": 6,
+     "C": 2,
+     "D": 3,
+     "E": 6
+    }
+   }
+  },
+  {
+   "segmento": "BLOCO 8 – NÍVEL INTERMEDIÁRIO – LÍNGUA PORTUGUESA – MANHÃ –",
+   "contagens": {
+    "1": {
+     "A": 3,
+     "B": 5,
+     "C": 3,
+     "D": 2,
+     "E": 2
+    },
+    "2": {
+     "A": 5,
+     "B": 2,
+     "C": 2,
+     "D": 3,
+     "E": 3
+    },
+    "3": {
+     "A": 2,
+     "B": 3,
+     "C": 3,
+     "D": 5,
+     "E": 2
+    },
+    "4": {
+     "A": 3,
+     "B": 2,
+     "C": 5,
+     "D": 2,
+     "E": 3
+    },
+    "5": {
+     "A": 2,
+     "B": 3,
+     "C": 2,
+     "D": 3,
+     "E": 5
+    }
+   }
+  },
+  {
+   "segmento": "BLOCO 4 – TRABALHO E SAÚDE DO SERVIDOR – TARDE –",
+   "contagens": {
+    "1": {
+     "A": 8,
+     "B": 8,
+     "C": 9,
+     "D": 15,
+     "E": 9
+    },
+    "2": {
+     "A": 8,
+     "B": 15,
+     "C": 9,
+     "D": 9,
+     "E": 8
+    },
+    "3": {
+     "A": 9,
+     "B": 9,
+     "C": 8,
+     "D": 8,
+     "E": 15
+    }
+   }
+  },
+  {
+   "segmento": "BLOCO 5 – EDUCAÇÃO, SAÚDE, DESENVOLVIMENTO SOCIAL E DIREITOS HUMANOS – TARDE –",
+   "contagens": {
+    "1": {
+     "A": 10,
+     "B": 11,
+     "C": 13,
+     "D": 7,
+     "E": 9
+    },
+    "2": {
+     "A": 13,
+     "B": 10,
+     "C": 7,
+     "D": 9,
+     "E": 11
+    }
+   }
+  },
+  {
+   "segmento": "BLOCO 7 – GESTÃO GOVERNAMENTAL E ADMINISTRAÇÃO PÚBLICA – TARDE –",
+   "contagens": {
+    "1": {
+     "A": 11,
+     "B": 9,
+     "C": 12,
+     "D": 8,
+     "E": 8
+    },
+    "2": {
+     "A": 8,
+     "B": 8,
+     "C": 9,
+     "D": 11,
+     "E": 12
+    },
+    "3": {
+     "A": 8,
+     "B": 11,
+     "C": 8,
+     "D": 12,
+     "E": 9
+    }
+   }
+  },
+  {
+   "segmento": "BLOCO 8 – NÍVEL INTERMEDIÁRIO – TARDE –",
+   "contagens": {
+    "1": {
+     "A": 10,
+     "B": 6,
+     "C": 10,
+     "D": 10,
+     "E": 9
+    },
+    "2": {
+     "A": 9,
+     "B": 10,
+     "C": 10,
+     "D": 6,
+     "E": 10
+    },
+    "3": {
+     "A": 10,
+     "B": 10,
+     "C": 6,
+     "D": 9,
+     "E": 10
+    },
+    "4": {
+     "A": 10,
+     "B": 9,
+     "C": 10,
+     "D": 10,
+     "E": 6
+    },
+    "5": {
+     "A": 6,
+     "B": 10,
+     "C": 9,
+     "D": 10,
+     "E": 10
+    }
+   }
+  }
+ ],
+ "detalhe_segmentos": [
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 1 – INFRAESTRUTURA, EXATAS E ENGENHARIA – CONHECIMENTOS GERAIS – MANHÃ – GABARITO 1",
+   "n": 20,
+   "A": 3,
+   "B": 2,
+   "C": 6,
+   "D": 3,
+   "E": 6,
+   "dispersao": 3.5,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 8 – NÍVEL INTERMEDIÁRIO – LÍNGUA PORTUGUESA – MANHÃ – GABARITO 1",
+   "n": 15,
+   "A": 3,
+   "B": 5,
+   "C": 3,
+   "D": 2,
+   "E": 2,
+   "dispersao": 2.0,
+   "max_menos_min": 3
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 1 – INFRAESTRUTURA, EXATAS E ENGENHARIA – TARDE – GABARITO 1",
+   "n": 48,
+   "A": 8,
+   "B": 10,
+   "C": 11,
+   "D": 8,
+   "E": 11,
+   "dispersao": 0.96,
+   "max_menos_min": 3
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 2 – TECNOLOGIA, DADOS E INFORMAÇÃO – TARDE – GABARITO 1",
+   "n": 50,
+   "A": 13,
+   "B": 8,
+   "C": 11,
+   "D": 8,
+   "E": 10,
+   "dispersao": 1.8,
+   "max_menos_min": 5
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 3 – AMBIENTAL, AGRÁRIO E BIOLÓGICAS – TARDE – GABARITO 1",
+   "n": 47,
+   "A": 9,
+   "B": 10,
+   "C": 12,
+   "D": 10,
+   "E": 6,
+   "dispersao": 2.04,
+   "max_menos_min": 6
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 4 – TRABALHO E SAÚDE DO SERVIDOR – TARDE – GABARITO 1",
+   "n": 49,
+   "A": 8,
+   "B": 8,
+   "C": 9,
+   "D": 15,
+   "E": 9,
+   "dispersao": 3.55,
+   "max_menos_min": 7
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 5 – EDUCAÇÃO, SAÚDE, DESENVOLVIMENTO SOCIAL E DIREITOS HUMANOS – TARDE – GABARITO 1",
+   "n": 50,
+   "A": 10,
+   "B": 11,
+   "C": 13,
+   "D": 7,
+   "E": 9,
+   "dispersao": 2.0,
+   "max_menos_min": 6
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 6 – SETORES ECONÔMICOS E REGULAÇÃO – TARDE – GABARITO 1",
+   "n": 50,
+   "A": 12,
+   "B": 12,
+   "C": 9,
+   "D": 8,
+   "E": 9,
+   "dispersao": 1.4,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 7 – GESTÃO GOVERNAMENTAL E ADMINISTRAÇÃO PÚBLICA – TARDE – GABARITO 1",
+   "n": 48,
+   "A": 11,
+   "B": 9,
+   "C": 12,
+   "D": 8,
+   "E": 8,
+   "dispersao": 1.38,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "CNU 2024",
+   "segmento": "BLOCO 8 – NÍVEL INTERMEDIÁRIO – TARDE – GABARITO 1",
+   "n": 45,
+   "A": 10,
+   "B": 6,
+   "C": 10,
+   "D": 10,
+   "E": 9,
+   "dispersao": 1.33,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Conhecimentos Básicos (comum)",
+   "n": 35,
+   "A": 2,
+   "B": 6,
+   "C": 10,
+   "D": 10,
+   "E": 7,
+   "dispersao": 6.29,
+   "max_menos_min": 8
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 1 - Administração",
+   "n": 34,
+   "A": 8,
+   "B": 4,
+   "C": 7,
+   "D": 11,
+   "E": 4,
+   "dispersao": 5.12,
+   "max_menos_min": 7
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 2 - Análise de Sistemas - Cibersegurança",
+   "n": 35,
+   "A": 8,
+   "B": 7,
+   "C": 5,
+   "D": 6,
+   "E": 9,
+   "dispersao": 1.43,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 3 - Análise de Sistemas - Desenvolvimento",
+   "n": 33,
+   "A": 3,
+   "B": 8,
+   "C": 7,
+   "D": 7,
+   "E": 8,
+   "dispersao": 2.61,
+   "max_menos_min": 5
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 4 - Análise de Sistemas - Suporte",
+   "n": 35,
+   "A": 7,
+   "B": 5,
+   "C": 9,
+   "D": 8,
+   "E": 6,
+   "dispersao": 1.43,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 5 - Arquitetura - Urbanismo",
+   "n": 33,
+   "A": 9,
+   "B": 8,
+   "C": 9,
+   "D": 3,
+   "E": 4,
+   "dispersao": 5.03,
+   "max_menos_min": 6
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 6 - Arquivologia Digital",
+   "n": 35,
+   "A": 6,
+   "B": 8,
+   "C": 8,
+   "D": 7,
+   "E": 6,
+   "dispersao": 0.57,
+   "max_menos_min": 2
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 7 - Ciências Contábeis",
+   "n": 35,
+   "A": 7,
+   "B": 7,
+   "C": 7,
+   "D": 8,
+   "E": 6,
+   "dispersao": 0.29,
+   "max_menos_min": 2
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 8 - Ciência de Dados",
+   "n": 34,
+   "A": 2,
+   "B": 8,
+   "C": 9,
+   "D": 10,
+   "E": 5,
+   "dispersao": 6.29,
+   "max_menos_min": 8
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 9 - Comunicação Social",
+   "n": 35,
+   "A": 8,
+   "B": 4,
+   "C": 6,
+   "D": 7,
+   "E": 10,
+   "dispersao": 2.86,
+   "max_menos_min": 6
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 10 - Direito",
+   "n": 35,
+   "A": 7,
+   "B": 9,
+   "C": 6,
+   "D": 5,
+   "E": 8,
+   "dispersao": 1.43,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 11 - Economia",
+   "n": 35,
+   "A": 8,
+   "B": 8,
+   "C": 4,
+   "D": 7,
+   "E": 8,
+   "dispersao": 1.71,
+   "max_menos_min": 4
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 12 - Engenharia",
+   "n": 35,
+   "A": 7,
+   "B": 7,
+   "C": 6,
+   "D": 7,
+   "E": 8,
+   "dispersao": 0.29,
+   "max_menos_min": 2
+  },
+  {
+   "fonte": "BNDES 2024",
+   "segmento": "Prova 13 - Psicologia Organizacional",
+   "n": 35,
+   "A": 6,
+   "B": 9,
+   "C": 3,
+   "D": 7,
+   "E": 10,
+   "dispersao": 4.29,
+   "max_menos_min": 7
+  }
+ ]
+}

@@ -6,6 +6,9 @@ on:
     - cron: '0 */12 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
+permissions:
+  contents: write # Necessário para o job comitar e dar push em news_data.json
+
 jobs:
   fetch-news:
     runs-on: ubuntu-latest

@@ -908,6 +908,7 @@ function setupTabs() {
         "materiais": "Materiais de Apoio Local",
         "cronograma": "Cronograma Semanal",
         "simulados": "Simulados Interativos",
+        "treino-ce": "Treino Certo/Errado",
         "glossario": "Glossário de Siglas (Contabilidade & Auditoria)",
         "remuneracoes": "Comparativo de Remunerações"
       };
@@ -915,6 +916,9 @@ function setupTabs() {
 
       if (tabId === "simulados") {
         startSimulado(quizCategory);
+      }
+      if (tabId === "treino-ce") {
+        iniciarTreinoCE(treinoCE.cargo);
       }
     });
   });
@@ -1413,27 +1417,27 @@ function loadLocalFiles() {
   `;
 
   const STATIC_FILES = [
-    { name: "Apostila_Auditoria_Fiscal.pdf", size: "46.6 KB", url: "Concurso SEFAZ/Apostila_Auditoria_Fiscal.pdf" },
-    { name: "Apostila_Auditoria_Fiscal_TI.pdf", size: "23.1 KB", url: "Concurso SEFAZ/Apostila_Auditoria_Fiscal_TI.pdf" },
-    { name: "Apostila_Banco_Dados_BI.pdf", size: "50.5 KB", url: "Concurso SEFAZ/Apostila_Banco_Dados_BI.pdf" },
-    { name: "Apostila_Ciencia_Dados_Big_Data.pdf", size: "51.8 KB", url: "Concurso SEFAZ/Apostila_Ciencia_Dados_Big_Data.pdf" },
-    { name: "Apostila_Computacao_Nuvem_AWS_Azure_GCP.pdf", size: "39.1 KB", url: "Concurso SEFAZ/Apostila_Computacao_Nuvem_AWS_Azure_GCP.pdf" },
-    { name: "Apostila_Contabilidade_Geral.pdf", size: "30.1 KB", url: "Concurso SEFAZ/Apostila_Contabilidade_Geral.pdf" },
-    { name: "Apostila_Direito_Administrativo.pdf", size: "30.9 KB", url: "Concurso SEFAZ/Apostila_Direito_Administrativo.pdf" },
-    { name: "Apostila_Direito_Constitucional.pdf", size: "33.1 KB", url: "Concurso SEFAZ/Apostila_Direito_Constitucional.pdf" },
-    { name: "Apostila_Direito_Tributário.pdf", size: "32.3 KB", url: "Concurso SEFAZ/Apostila_Direito_Tributário.pdf" },
-    { name: "Apostila_Engenharia_Software.pdf", size: "56.3 KB", url: "Concurso SEFAZ/Apostila_Engenharia_Software.pdf" },
-    { name: "Apostila_Estatistica_RLM.pdf", size: "47.8 KB", url: "Concurso SEFAZ/Apostila_Estatistica_RLM.pdf" },
-    { name: "Apostila_Finanças_Publicas.pdf", size: "32.8 KB", url: "Concurso SEFAZ/Apostila_Finanças_Publicas.pdf" },
-    { name: "Apostila_Gestão_Governança_TI.pdf", size: "41.8 KB", url: "Concurso SEFAZ/Apostila_Gestão_Governança_TI.pdf" },
-    { name: "Apostila_Igualdade_Racial_Gênero.pdf", size: "25.9 KB", url: "Concurso SEFAZ/Apostila_Igualdade_Racial_Gênero.pdf" },
-    { name: "Apostila_Infraestrutura_Cloud_DevOps.pdf", size: "42.9 KB", url: "Concurso SEFAZ/Apostila_Infraestrutura_Cloud_DevOps.pdf" },
-    { name: "Apostila_Ingles_Tecnico_TI.pdf", size: "32.3 KB", url: "Concurso SEFAZ/Apostila_Ingles_Tecnico_TI.pdf" },
-    { name: "Apostila_Legislação_Tributária_BA.pdf", size: "29.3 KB", url: "Concurso SEFAZ/Apostila_Legislação_Tributária_BA.pdf" },
-    { name: "Apostila_Língua_Portuguesa.pdf", size: "30.3 KB", url: "Concurso SEFAZ/Apostila_Língua_Portuguesa.pdf" },
-    { name: "Apostila_Middleware_Mensageria_Observabilidade.pdf", size: "37.8 KB", url: "Concurso SEFAZ/Apostila_Middleware_Mensageria_Observabilidade.pdf" },
-    { name: "Apostila_Redes_Computadores_Telecom.pdf", size: "56.1 KB", url: "Concurso SEFAZ/Apostila_Redes_Computadores_Telecom.pdf" },
-    { name: "Apostila_Segurança_Informação.pdf", size: "44.1 KB", url: "Concurso SEFAZ/Apostila_Segurança_Informação.pdf" }
+    { name: "Apostila_Auditoria_Fiscal.pdf", size: "52.3 KB", url: "Concurso SEFAZ/Apostila_Auditoria_Fiscal.pdf" },
+    { name: "Apostila_Auditoria_Fiscal_TI.pdf", size: "30.0 KB", url: "Concurso SEFAZ/Apostila_Auditoria_Fiscal_TI.pdf" },
+    { name: "Apostila_Banco_Dados_BI.pdf", size: "55.8 KB", url: "Concurso SEFAZ/Apostila_Banco_Dados_BI.pdf" },
+    { name: "Apostila_Ciencia_Dados_Big_Data.pdf", size: "58.1 KB", url: "Concurso SEFAZ/Apostila_Ciencia_Dados_Big_Data.pdf" },
+    { name: "Apostila_Computacao_Nuvem_AWS_Azure_GCP.pdf", size: "45.0 KB", url: "Concurso SEFAZ/Apostila_Computacao_Nuvem_AWS_Azure_GCP.pdf" },
+    { name: "Apostila_Contabilidade_Geral.pdf", size: "40.6 KB", url: "Concurso SEFAZ/Apostila_Contabilidade_Geral.pdf" },
+    { name: "Apostila_Direito_Administrativo.pdf", size: "39.9 KB", url: "Concurso SEFAZ/Apostila_Direito_Administrativo.pdf" },
+    { name: "Apostila_Direito_Constitucional.pdf", size: "41.5 KB", url: "Concurso SEFAZ/Apostila_Direito_Constitucional.pdf" },
+    { name: "Apostila_Direito_Tributário.pdf", size: "40.7 KB", url: "Concurso SEFAZ/Apostila_Direito_Tributário.pdf" },
+    { name: "Apostila_Engenharia_Software.pdf", size: "65.3 KB", url: "Concurso SEFAZ/Apostila_Engenharia_Software.pdf" },
+    { name: "Apostila_Estatistica_RLM.pdf", size: "53.6 KB", url: "Concurso SEFAZ/Apostila_Estatistica_RLM.pdf" },
+    { name: "Apostila_Finanças_Publicas.pdf", size: "42.2 KB", url: "Concurso SEFAZ/Apostila_Finanças_Publicas.pdf" },
+    { name: "Apostila_Gestão_Governança_TI.pdf", size: "51.7 KB", url: "Concurso SEFAZ/Apostila_Gestão_Governança_TI.pdf" },
+    { name: "Apostila_Igualdade_Racial_Gênero.pdf", size: "35.0 KB", url: "Concurso SEFAZ/Apostila_Igualdade_Racial_Gênero.pdf" },
+    { name: "Apostila_Infraestrutura_Cloud_DevOps.pdf", size: "52.7 KB", url: "Concurso SEFAZ/Apostila_Infraestrutura_Cloud_DevOps.pdf" },
+    { name: "Apostila_Ingles_Tecnico_TI.pdf", size: "38.7 KB", url: "Concurso SEFAZ/Apostila_Ingles_Tecnico_TI.pdf" },
+    { name: "Apostila_Legislação_Tributária_BA.pdf", size: "34.7 KB", url: "Concurso SEFAZ/Apostila_Legislação_Tributária_BA.pdf" },
+    { name: "Apostila_Língua_Portuguesa.pdf", size: "35.7 KB", url: "Concurso SEFAZ/Apostila_Língua_Portuguesa.pdf" },
+    { name: "Apostila_Middleware_Mensageria_Observabilidade.pdf", size: "43.8 KB", url: "Concurso SEFAZ/Apostila_Middleware_Mensageria_Observabilidade.pdf" },
+    { name: "Apostila_Redes_Computadores_Telecom.pdf", size: "64.2 KB", url: "Concurso SEFAZ/Apostila_Redes_Computadores_Telecom.pdf" },
+    { name: "Apostila_Segurança_Informação.pdf", size: "56.7 KB", url: "Concurso SEFAZ/Apostila_Segurança_Informação.pdf" }
   ];
 
   const isStaticHost = window.location.hostname.includes('github.io') || window.location.protocol === 'file:';
@@ -1561,7 +1565,11 @@ const LETTER_REF = /(\b(alternativas?|op[cç][aã]o|op[cç][õo]es|letra|itens?)
 
 // Embaralha as alternativas A-E para que a posição do gabarito não seja previsível.
 // Remapeia gabarito e justificativas por alternativa. Certo/Errado nunca é embaralhado.
+// Questões reais da Cesgranrio também não: a ordem das alternativas (alfabética, numérica crescente
+// ou em escadinha) é traço da banca (dados/perfil_cesgranrio.md). O simulado não usa mais esta função;
+// ela segue só na revisão espaçada.
 function shuffleOptions(q) {
+  if (isCesgranrio(q)) return q;
   const keys = Object.keys(q.options);
   if (keys.length < 3 || !keys.every(k => /^[A-H]$/.test(k))) return q;
   const texts = keys.map(k => q.options[k]).join(' ');
@@ -1703,7 +1711,9 @@ function loadQuestions() {
 // Global configuration options for quiz
 let quizSize = '10'; // Default size
 let quizOrder = 'random'; // Default order
-let quizBanca = 'todas'; // 'todas' ou 'cesgranrio'
+// 'padrao' = padrão Cesgranrio (reais da banca primeiro, depois inéditas no estilo dela, depois outras bancas);
+// 'cesgranrio' = só questões reais da banca; 'todas' = todas as bancas, sem prioridade
+let quizBanca = 'padrao';
 let quizModo = 'estudo'; // 'estudo' (gabarito a cada questão) ou 'prova' (cronometrado, gabarito no final)
 
 // Tempo médio por questão no modo prova. Referência real da Cesgranrio: BNDES 2024, 70 questões
@@ -1736,11 +1746,39 @@ function isCesgranrio(q) {
   return String(q.banca || "").toUpperCase() === "CESGRANRIO";
 }
 
+// Inédita elaborada no estilo da banca: cita "estilo Cesgranrio" na fonte e não tem o campo banca
+function isIneditaEstiloCesgranrio(q) {
+  return !q.banca && /estilo cesgranrio/i.test(String(q.source || ""));
+}
+
+// Banca de origem para o relatório e para o selo da questão
+function bancaDeOrigem(q) {
+  if (isCesgranrio(q)) return "Cesgranrio";
+  if (isIneditaEstiloCesgranrio(q)) return "Inédita (estilo Cesgranrio)";
+  if (q.banca) return String(q.banca).toUpperCase();
+  const fonte = String(q.source || "").toUpperCase();
+  const conhecida = ["FGV", "FCC", "CEBRASPE", "CESPE", "VUNESP"].find(b => fonte.startsWith(b) || fonte.includes(b + " "));
+  if (conhecida) return conhecida === "CESPE" ? "CEBRASPE" : conhecida;
+  if (fonte.startsWith("INÉDITA") || fonte.startsWith("INEDITA")) return "Inédita";
+  return "Outras";
+}
+
+// Prioridade no padrão Cesgranrio: 0 = real da banca, 1 = inédita no estilo dela, 2 = demais bancas
+function prioridadeCesgranrio(q) {
+  if (isCesgranrio(q)) return 0;
+  if (isIneditaEstiloCesgranrio(q)) return 1;
+  return 2;
+}
+
+function temCincoAlternativas(q) {
+  return Object.keys(q.options || {}).length >= 5;
+}
+
+// Simulado da SEFAZ-BA (banca Cesgranrio): só múltipla escolha de cinco alternativas.
+// Os itens Certo/Errado (Cebraspe) ficam na página "Treino Certo/Errado".
 function questoesDoSimulado(category) {
-  let base = questionsForCargo(category);
+  let base = questionsForCargo(category).filter(temCincoAlternativas);
   if (quizBanca === 'cesgranrio') base = base.filter(isCesgranrio);
-  // A prova no padrão Cesgranrio só usa itens de cinco alternativas (fora Certo/Errado do Cebraspe)
-  if (quizModo === 'prova') base = base.filter(q => Object.keys(q.options || {}).length >= 5);
   return base;
 }
 
@@ -1796,7 +1834,13 @@ function renderQuizSetup() {
   const cargoName = quizCategory === 'ti' ? "Auditor Fiscal (TI)" : "Agente de Tributos";
   const numAvailable = activeQuizQuestions.length;
   const numCesgranrio = questionsForCargo(quizCategory).filter(isCesgranrio).length;
+  const numCertoErrado = questionsForCargo(quizCategory).filter(q => Object.keys(q.options || {}).length === 2).length;
   const qtdProva = quizSize === 'all' ? numAvailable : Math.min(parseInt(quizSize, 10), numAvailable);
+  const descBanca = {
+    padrao: `Primeiro as questões reais da Cesgranrio (${numCesgranrio}); se o simulado pedir mais, completa com inéditas no estilo da banca e, por fim, com questões de cinco alternativas de outras bancas, sinalizadas como treino de conteúdo.`,
+    cesgranrio: "Somente questões reais da Cesgranrio, com gabarito oficial definitivo.",
+    todas: "Todas as questões de cinco alternativas do banco, sem prioridade por banca."
+  }[quizBanca];
 
   container.innerHTML = `
     <div class="quiz-setup-card ${isBrother ? 'setup-brother' : ''}">
@@ -1808,15 +1852,17 @@ function renderQuizSetup() {
         ${quizCategory === 'ti' 
           ? "Este simulado mescla <strong>Conhecimentos Gerais (P1)</strong> e <strong>Específicos de TI (P2)</strong> para simular o edital completo." 
           : "Este simulado foca nas disciplinas de <strong>Conhecimentos Gerais e Específicos</strong> comuns ao cargo."}
-        <br>Total de questões disponíveis no banco: <strong>${numAvailable}</strong>.
+        <br>Questões de cinco alternativas disponíveis: <strong>${numAvailable}</strong>. A banca da SEFAZ-BA é a Cesgranrio, que usa só múltipla escolha; os ${numCertoErrado} itens Certo/Errado deste cargo ficam na página <strong>Treino Certo/Errado</strong>.
       </p>
 
       <div class="setup-section">
         <label><i class="fa-solid fa-building-columns"></i> Banca de Origem:</label>
         <div class="setup-options">
-          <button class="setup-opt-btn ${quizBanca === 'todas' ? 'active' : ''}" onclick="selectQuizBanca('todas')">Todas as bancas</button>
+          <button class="setup-opt-btn ${quizBanca === 'padrao' ? 'active' : ''}" onclick="selectQuizBanca('padrao')">Padrão Cesgranrio (reais primeiro)</button>
           <button class="setup-opt-btn ${quizBanca === 'cesgranrio' ? 'active' : ''}" onclick="selectQuizBanca('cesgranrio')" ${numCesgranrio === 0 ? 'disabled title="Questões reais da Cesgranrio ainda não importadas"' : ''}>Somente Cesgranrio (${numCesgranrio})</button>
+          <button class="setup-opt-btn ${quizBanca === 'todas' ? 'active' : ''}" onclick="selectQuizBanca('todas')">Todas as bancas</button>
         </div>
+        <p class="setup-nota">${descBanca} As alternativas aparecem na ordem original da prova, como a banca as organiza.</p>
       </div>
 
       <div class="setup-section">
@@ -1825,7 +1871,7 @@ function renderQuizSetup() {
           <button class="setup-opt-btn ${quizModo === 'estudo' ? 'active' : ''}" onclick="selectQuizModo('estudo')">Estudo (gabarito a cada questão)</button>
           <button class="setup-opt-btn ${quizModo === 'prova' ? 'active' : ''}" onclick="selectQuizModo('prova')">Prova cronometrada (gabarito no final)</button>
         </div>
-        ${quizModo === 'prova' ? `<p class="setup-nota">Tempo: ${minutosDaProva(qtdProva)} minutos (cerca de 3,4 min por questão, ritmo da Cesgranrio no BNDES 2024: 70 questões em 4 horas; ajustar quando sair o edital da SEFAZ-BA). Somente questões de cinco alternativas (A a E), sem desconto por erro.</p>` : ''}
+        ${quizModo === 'prova' ? `<p class="setup-nota">Tempo: ${minutosDaProva(qtdProva)} minutos (cerca de 3,4 min por questão, ritmo da Cesgranrio no BNDES 2024: 70 questões em 4 horas; ajustar quando sair o edital da SEFAZ-BA). Sem desconto por erro neste simulado; conferir no edital se haverá.</p>` : ''}
       </div>
 
       <div class="setup-section">
@@ -1879,8 +1925,8 @@ function selectQuizModo(modo) {
 
 // Launch the quiz with current configurations
 function launchSimuladoWithConfig() {
-  // Apply filtering again (just to be safe)
-  const baseQuestions = questoesDoSimulado(quizCategory).map(shuffleOptions);
+  // Alternativas na ordem original: no padrão Cesgranrio a ordem é traço da banca
+  const baseQuestions = questoesDoSimulado(quizCategory).slice();
 
   // Handle Order
   if (quizOrder === 'random') {
@@ -1889,6 +1935,11 @@ function launchSimuladoWithConfig() {
       const j = Math.floor(Math.random() * (i + 1));
       [baseQuestions[i], baseQuestions[j]] = [baseQuestions[j], baseQuestions[i]];
     }
+  }
+
+  // Padrão Cesgranrio: reais da banca primeiro (ordenação estável preserva a ordem sorteada acima)
+  if (quizBanca === 'padrao') {
+    baseQuestions.sort((a, b) => prioridadeCesgranrio(a) - prioridadeCesgranrio(b));
   }
 
   // Handle Size
@@ -1989,6 +2040,7 @@ function renderQuestion() {
       <span class="quiz-badge badge-subject">${q.subject}</span>
       <span class="quiz-badge badge-source">${q.source}</span>
       <span class="quiz-badge badge-source">Questão ${currentQuestionIdx + 1} de ${activeQuizQuestions.length}</span>
+      ${quizCategory !== 'revisao' && !isCesgranrio(q) ? `<span class="quiz-badge badge-source" title="Questão de outra banca, usada para treinar o conteúdo">Treino de conteúdo: ${escapeHtml(bancaDeOrigem(q))}</span>` : ''}
       ${emProva ? `<span class="quiz-badge badge-cronometro"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i> <span id="prova-cronometro" role="timer" aria-label="Tempo restante da prova">--:--</span></span>` : ''}
     </div>
     
@@ -2222,6 +2274,24 @@ function renderResumoProva(container, tempoEsgotado) {
       return `<li><span>${escapeHtml(nome)}</span><strong>${d.acertos}/${d.total} (${p}%)</strong></li>`;
     }).join("");
 
+  // Desempenho por banca de origem (Cesgranrio real x inéditas x outras bancas)
+  const porBanca = {};
+  provaRespostas.forEach(r => {
+    const b = bancaDeOrigem(r.q);
+    const d = porBanca[b] || (porBanca[b] = { acertos: 0, total: 0 });
+    d.total++;
+    if (r.acertou) d.acertos++;
+  });
+  const linhasBanca = Object.entries(porBanca)
+    .sort((a, b) => b[1].total - a[1].total)
+    .map(([nome, d]) => `<li><span>${escapeHtml(nome)}</span><strong>${d.acertos}/${d.total} (${Math.round((d.acertos / d.total) * 100)}%)</strong></li>`)
+    .join("");
+
+  // Distribuição das letras corretas neste simulado (o perfil da banca mostra letras equilibradas por seção)
+  const letras = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+  activeQuizQuestions.forEach(q => { if (q.correct in letras) letras[q.correct]++; });
+  const linhaLetras = Object.entries(letras).map(([l, n]) => `<li><span>${l}</span><strong>${n}</strong></li>`).join("");
+
   // Para cada questão: alternativa marcada e correta (com texto) e a justificativa da marcada, quando houver
   const gabarito = provaRespostas.map((r, i) => {
     const justificativas = r.q.option_explanations || {};
@@ -2254,6 +2324,11 @@ function renderResumoProva(container, tempoEsgotado) {
         <div>
           <h5>Desempenho por disciplina (pior primeiro)</h5>
           <ul class="prova-disciplinas">${linhasDisciplina || '<li>Nenhuma questão respondida.</li>'}</ul>
+          <h5>Desempenho por banca de origem</h5>
+          <ul class="prova-disciplinas prova-bancas">${linhasBanca || '<li>Nenhuma questão respondida.</li>'}</ul>
+          <h5>Letras do gabarito neste simulado</h5>
+          <ul class="prova-disciplinas prova-letras">${linhaLetras}</ul>
+          <p class="setup-nota">Nas provas reais da Cesgranrio, as letras saem equilibradas dentro de cada seção. Chutar a letra que menos apareceu só ajuda como desempate final, dentro da mesma seção; eliminar alternativas rende muito mais.</p>
         </div>
         <div>
           <h5>Gabarito comentado</h5>
@@ -2265,6 +2340,113 @@ function renderResumoProva(container, tempoEsgotado) {
       </button>
     </div>
   `;
+}
+
+// ==========================================================================
+// TREINO CERTO/ERRADO (itens de duas opções, fora do simulado no padrão Cesgranrio)
+// ==========================================================================
+
+const treinoCE = { cargo: 'ti', lista: [], idx: 0, acertos: 0, respondida: false };
+
+function questoesTreinoCE(cargo) {
+  return questionsForCargo(cargo).filter(q => Object.keys(q.options || {}).length === 2);
+}
+
+function iniciarTreinoCE(cargo) {
+  treinoCE.cargo = cargo;
+  const lista = questoesTreinoCE(cargo).slice();
+  for (let i = lista.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+  }
+  treinoCE.lista = lista;
+  treinoCE.idx = 0;
+  treinoCE.acertos = 0;
+  treinoCE.respondida = false;
+  ["ti", "general"].forEach(c => {
+    const btn = document.getElementById(`btn-treino-ce-${c}`);
+    if (btn) btn.classList.toggle("active", c === cargo);
+  });
+  renderTreinoCE();
+}
+
+function renderTreinoCE() {
+  const container = document.getElementById("treino-ce-card");
+  if (!container) return;
+  const lista = treinoCE.lista;
+  if (lista.length === 0) {
+    container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-triangle-exclamation text-cyan"></i> Nenhum item Certo/Errado cadastrado para este cargo.</div>`;
+    return;
+  }
+  if (treinoCE.idx >= lista.length) {
+    const pct = Math.round((treinoCE.acertos / lista.length) * 100);
+    container.innerHTML = `
+      <div class="quiz-score-summary">
+        <i class="fa-solid ${pct >= 50 ? 'fa-trophy text-cyan' : 'fa-circle-exclamation text-purple'}"></i>
+        <h4>Treino concluído</h4>
+        <p>Acertos: <strong>${treinoCE.acertos} de ${lista.length}</strong> (${pct}%).</p>
+        <button class="btn btn-secondary" onclick="iniciarTreinoCE('${treinoCE.cargo}')"><i class="fa-solid fa-rotate-left"></i> Recomeçar em outra ordem</button>
+      </div>`;
+    return;
+  }
+  const q = lista[treinoCE.idx];
+  container.innerHTML = `
+    <div class="quiz-meta-info">
+      <span class="quiz-badge badge-subject">${escapeHtml(q.subject || "")}</span>
+      <span class="quiz-badge badge-source">${escapeHtml(q.source || "")}</span>
+      <span class="quiz-badge badge-source">Item ${treinoCE.idx + 1} de ${lista.length}</span>
+    </div>
+    <div class="quiz-question-text">${escapeHtml(q.question)}</div>
+    <div class="quiz-options-list" role="group" aria-label="Julgue o item">
+      <button type="button" class="quiz-option" id="treino-opt-C" onclick="responderTreinoCE('C')"><span class="option-letter">C</span><span class="option-text">Certo</span></button>
+      <button type="button" class="quiz-option" id="treino-opt-E" onclick="responderTreinoCE('E')"><span class="option-letter">E</span><span class="option-text">Errado</span></button>
+    </div>
+    <div class="quiz-explanation-box" id="treino-ce-explicacao" aria-live="polite">
+      <div class="explanation-title" id="treino-ce-titulo"></div>
+      <div class="explanation-text" id="treino-ce-texto"></div>
+    </div>
+    <div class="quiz-actions">
+      <span class="text-muted" style="font-size: 13px;">Acertos: ${treinoCE.acertos}/${treinoCE.idx}</span>
+      <button class="btn" id="treino-ce-proximo" onclick="proximoTreinoCE()" disabled>Próximo item</button>
+    </div>`;
+}
+
+function responderTreinoCE(letra) {
+  if (treinoCE.respondida) return;
+  treinoCE.respondida = true;
+  const q = treinoCE.lista[treinoCE.idx];
+  const acertou = letra === q.correct;
+  if (acertou) treinoCE.acertos++;
+  const certo = document.getElementById(`treino-opt-${q.correct}`);
+  if (certo) certo.classList.add("correct-answer");
+  if (!acertou) {
+    const marcado = document.getElementById(`treino-opt-${letra}`);
+    if (marcado) marcado.classList.add("wrong-answer");
+  }
+  const box = document.getElementById("treino-ce-explicacao");
+  const titulo = document.getElementById("treino-ce-titulo");
+  const gabarito = q.correct === 'C' ? 'Certo' : 'Errado';
+  box.className = `quiz-explanation-box ${acertou ? 'correct' : 'wrong'}`;
+  titulo.className = `explanation-title ${acertou ? 'text-correct' : 'text-wrong'}`;
+  titulo.innerHTML = acertou
+    ? `<i class="fa-solid fa-circle-check text-correct"></i> Você acertou: o item está ${gabarito.toLowerCase()}.`
+    : `<i class="fa-solid fa-circle-xmark text-wrong"></i> Gabarito: ${gabarito}`;
+  document.getElementById("treino-ce-texto").innerHTML = escapeHtml(q.explanation || "");
+  box.style.display = "block";
+  const btn = document.getElementById("treino-ce-proximo");
+  btn.removeAttribute("disabled");
+  btn.textContent = treinoCE.idx + 1 >= treinoCE.lista.length ? "Ver resultado" : "Próximo item";
+  if (typeof gamifOnQuizAnswer === "function") {
+    gamifOnQuizAnswer(q.id, q.subject, acertou);
+    if (typeof gamifProcessarEventosPendentes === "function") gamifProcessarEventosPendentes();
+  }
+}
+
+function proximoTreinoCE() {
+  if (!treinoCE.respondida) return;
+  treinoCE.idx++;
+  treinoCE.respondida = false;
+  renderTreinoCE();
 }
 
 // ==========================================================================
@@ -2332,7 +2514,9 @@ function startDiscursiva(category) {
     btnBrother.classList.add("active");
   }
 
-  activeDiscursivaList = allDiscursivas.filter(d => d.category === category);
+  // Discursivas reais da Cesgranrio (banca da SEFAZ-BA) primeiro; ordenação estável mantém o resto
+  activeDiscursivaList = allDiscursivas.filter(d => d.category === category)
+    .sort((a, b) => (isCesgranrio(b) ? 1 : 0) - (isCesgranrio(a) ? 1 : 0));
   currentDiscursivaIdx = 0;
   
   if (activeDiscursivaList.length > 0) {
@@ -2343,6 +2527,38 @@ function startDiscursiva(category) {
   
   discursivaAnswerChecked = false;
   renderDiscursiva();
+}
+
+// Aceita os três formatos de discursiva do banco: o original (context, question, criteria {item1, item2},
+// sample_answer), o da SEFAZ-CE 2021 (enunciado, padrao_resposta, criterios_avaliacao [{criterio, pontos}])
+// e o da Cesgranrio (criteria com rótulos livres, formato, pontuacao, padrao_oficial).
+function normalizarDiscursiva(d) {
+  let criterios = [];
+  if (d.criteria && typeof d.criteria === "object") {
+    criterios = Object.entries(d.criteria).map(([k, v]) => ({
+      rotulo: /^item\d+$/i.test(k) ? `Item ${k.replace(/\D/g, "")}` : k,
+      texto: String(v)
+    }));
+  } else if (Array.isArray(d.criterios_avaliacao)) {
+    criterios = d.criterios_avaliacao.map((c, i) => ({
+      rotulo: `Critério ${i + 1}${c.pontos !== undefined ? ` (${String(c.pontos).replace(".", ",")} pontos)` : ""}`,
+      texto: String(c.criterio || "")
+    }));
+  }
+  return {
+    subject: d.subject || "",
+    banca: d.banca || "",
+    source: d.source || (d.certame ? `${d.banca} - ${d.certame}` : ""),
+    title: d.title || "",
+    context: d.context || "",
+    question: d.question || d.enunciado || "",
+    sample_answer: d.sample_answer || d.padrao_resposta || "",
+    criterios,
+    formato: d.formato || "",
+    pontuacao: d.pontuacao || "",
+    nota_formato: d.nota_formato || "",
+    padrao_oficial: d.padrao_oficial === true
+  };
 }
 
 // Render discursiva card
@@ -2358,42 +2574,44 @@ function renderDiscursiva() {
     return;
   }
 
-  const d = activeDiscursiva;
-  
+  const d = normalizarDiscursiva(activeDiscursiva);
+  const criteriosHtml = d.criterios.length
+    ? d.criterios.map(c => `<div class="criteria-item"><strong>${escapeHtml(c.rotulo)}:</strong> ${escapeHtml(c.texto)}</div>`).join("")
+    : `<div class="criteria-item">Sem critérios detalhados para esta questão.</div>`;
+
   container.innerHTML = `
     <div class="quiz-meta-info">
-      <span class="quiz-badge badge-subject">${d.subject}</span>
-      <span class="quiz-badge badge-source">Banca: ${d.banca}</span>
+      <span class="quiz-badge badge-subject">${escapeHtml(d.subject)}</span>
+      <span class="quiz-badge badge-source">Banca: ${escapeHtml(d.banca)}</span>
+      ${d.source ? `<span class="quiz-badge badge-source">${escapeHtml(d.source)}</span>` : ''}
       <span class="quiz-badge badge-source">Discursiva ${currentDiscursivaIdx + 1} de ${activeDiscursivaList.length}</span>
     </div>
 
-    <h4 style="color:#fff; font-family:var(--font-display); font-size:16px; margin-bottom:12px;">${d.title}</h4>
-    
-    <div class="discursiva-context-box">
+    <h4 style="color:#fff; font-family:var(--font-display); font-size:16px; margin-bottom:12px;">${escapeHtml(d.title)}</h4>
+    ${d.formato || d.pontuacao ? `<p class="setup-nota"><strong>Formato:</strong> ${escapeHtml(d.formato || '')}${d.pontuacao ? ` &middot; <strong>Valor:</strong> ${escapeHtml(d.pontuacao)}` : ''}${d.nota_formato ? `<br>${escapeHtml(d.nota_formato)}` : ''}</p>` : ''}
+
+    ${d.context ? `<div class="discursiva-context-box">
       <strong>Contexto / Caso:</strong><br>
-      ${d.context}
-    </div>
+      ${escapeHtml(d.context)}
+    </div>` : ''}
 
     <div class="quiz-question-text" style="font-size:14.5px; background: rgba(var(--accent-cyan-rgb), 0.06); border: 1px solid rgba(var(--accent-cyan-rgb), 0.2); border-radius: 8px; padding: 12px 14px;">
       <strong>Enunciado da Questão:</strong><br>
-      ${d.question.replace(/\n/g, '<br>')}
+      ${escapeHtml(d.question)}
     </div>
 
     <div class="discursiva-input-area">
       <label for="user-discursiva-ans" style="display:block; font-size:12px; color:var(--text-muted); margin-bottom:8px; font-weight:600;">Rascunho de Resposta (opcional):</label>
-      <textarea id="user-discursiva-ans" class="discursiva-textarea ${discursivaCategory === 'general' ? 'focus-brother' : ''}" placeholder="Escrevam aqui um rascunho da resposta de vocês antes de abrir a correção oficial do professor..."></textarea>
+      <textarea id="user-discursiva-ans" class="discursiva-textarea ${discursivaCategory === 'general' ? 'focus-brother' : ''}" placeholder="Escrevam aqui um rascunho da resposta antes de abrir o espelho de correção..."></textarea>
     </div>
 
     <!-- Feedback correction criteria & sample answer -->
     <div class="quiz-explanation-box correct" id="discursiva-feedback-box" style="display:none; background-color:rgba(255, 255, 255, 0.02); border-color:var(--border-color);">
-      <div class="explanation-title text-cyan" style="color:var(--accent-cyan);"><i class="fa-solid fa-clipboard-check"></i> Critérios de Correção (Banca ${d.banca})</div>
-      <div class="criteria-list">
-        <div class="criteria-item"><strong>Item 1:</strong> ${d.criteria.item1}</div>
-        <div class="criteria-item"><strong>Item 2:</strong> ${d.criteria.item2}</div>
-      </div>
-      
-      <div class="explanation-title text-correct" style="margin-top:20px; color:var(--accent-green);"><i class="fa-solid fa-circle-check"></i> Resposta Padrão Sugerida pelo Professor</div>
-      <div class="explanation-text" style="background-color:rgba(16, 185, 129, 0.02); border:1px solid rgba(16, 185, 129, 0.1); padding:16px; border-radius:6px; white-space: pre-line; color:var(--text-main); font-size:13.5px;">${d.sample_answer}</div>
+      <div class="explanation-title text-cyan" style="color:var(--accent-cyan);"><i class="fa-solid fa-clipboard-check"></i> ${d.padrao_oficial ? 'O que a banca pontua' : 'Critérios de Correção'} (Banca ${escapeHtml(d.banca)})</div>
+      <div class="criteria-list">${criteriosHtml}</div>
+
+      <div class="explanation-title text-correct" style="margin-top:20px; color:var(--accent-green);"><i class="fa-solid fa-circle-check"></i> ${d.padrao_oficial ? 'Padrão de resposta oficial da banca' : 'Resposta padrão sugerida'}</div>
+      <div class="explanation-text" style="background-color:rgba(16, 185, 129, 0.02); border:1px solid rgba(16, 185, 129, 0.1); padding:16px; border-radius:6px; color:var(--text-main); font-size:13.5px;">${escapeHtml(d.sample_answer)}</div>
     </div>
 
     <div class="quiz-actions" style="margin-top:20px;">

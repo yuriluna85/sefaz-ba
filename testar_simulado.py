@@ -54,7 +54,10 @@ def main():
                     page.evaluate(
                         f"quizCategory='{cat}'; quizSize='all'; quizOrder='sequence'; startSimulado('{cat}'); launchSimuladoWithConfig();")
                     n = page.evaluate('activeQuizQuestions.length')
-                    esperado_n = sum(1 for o in ORIG if o.get('disponivel', True) and CARGO[cat] in o['cargos'])
+                    # Simulado no padrão Cesgranrio: só múltipla escolha de cinco alternativas
+                    # (os itens Certo/Errado ficam na página Treino Certo/Errado, testada em testar_modo_cesgranrio.py)
+                    esperado_n = sum(1 for o in ORIG if o.get('disponivel', True) and CARGO[cat] in o['cargos']
+                                     and len(o['options']) >= 5)
                     if n != esperado_n:
                         falhas.append((cat, 'quantidade de questões', n, esperado_n))
                     for i in range(n):

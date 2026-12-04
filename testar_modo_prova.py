@@ -65,7 +65,8 @@ def main():
                 page.click('button.setup-opt-btn:has-text("10 Questões")')
 
             page.click('button.setup-opt-btn:has-text("Prova cronometrada")')
-            assert '34 minutos' in page.locator('.setup-nota').inner_text(), 'tempo de 10 questões deveria ser 34 min (3,4 por questão)'
+            nota_tempo = page.locator('.setup-nota', has_text='minutos')
+            assert '34 minutos' in nota_tempo.inner_text(), 'tempo de 10 questões deveria ser 34 min (3,4 por questão)'
             page.click('.start-quiz-btn')
             page.wait_for_timeout(1300)
 

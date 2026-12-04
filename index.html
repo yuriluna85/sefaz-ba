@@ -31,6 +31,10 @@
   cursor: pointer; transition: 0.2s; font-family: sans-serif;
 }
 .a11y-btn:hover { background: #fff; color: #000; }
+@media (max-width: 900px) {
+  /* No celular, a barra desce para o canto inferior esquerdo e deixa livres o logotipo e o cabeçalho */
+  .a11y-floating-bar { top: auto; right: auto; bottom: 12px; left: 12px; }
+}
 
 body.high-contrast {
   background: #000000 !important; color: #ffffff !important;
@@ -103,6 +107,9 @@ body.high-contrast button, body.high-contrast input, body.high-contrast select {
         </button>
         <button class="nav-item" data-tab="simulados">
           <i class="fa-solid fa-pen-to-square"></i> Simulados
+        </button>
+        <button class="nav-item" data-tab="treino-ce">
+          <i class="fa-solid fa-square-check"></i> Treino Certo/Errado
         </button>
         <button class="nav-item" data-tab="glossario">
           <i class="fa-solid fa-book-bookmark"></i> Glossário de Siglas
@@ -542,7 +549,7 @@ body.high-contrast button, body.high-contrast input, body.high-contrast select {
         <section id="simulados" class="tab-content">
           <div class="card">
             <h3><i class="fa-solid fa-pen-to-square"></i> Simulados Interativos</h3>
-            <p class="section-desc">Testem seus conhecimentos com questões reais ou adaptadas de concursos anteriores da área fiscal. Banca da SEFAZ-BA 2026: <strong>Fundação Cesgranrio</strong>; use o modo Prova cronometrada para treinar no formato dela.</p>
+            <p class="section-desc">Simulado no padrão da banca da SEFAZ-BA 2026, a <strong>Fundação Cesgranrio</strong>: só múltipla escolha de cinco alternativas, com as questões reais da banca em primeiro lugar e as alternativas na ordem original. Use o modo Prova cronometrada para treinar no tempo dela. Os itens Certo/Errado estão na página <strong>Treino Certo/Errado</strong>.</p>
             
             <!-- Inner Navigation: Múltipla Escolha vs Discursiva -->
             <div class="inner-tab-selector">
@@ -590,6 +597,23 @@ body.high-contrast button, body.high-contrast input, body.high-contrast select {
                 <!-- Discursiva content dynamically rendered here -->
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- TREINO CERTO/ERRADO TAB -->
+        <section id="treino-ce" class="tab-content">
+          <div class="card">
+            <h3><i class="fa-solid fa-square-check"></i> Treino Certo/Errado</h3>
+            <p class="section-desc">Itens no formato Certo/Errado, para treinar conteúdo: a maioria vem de provas reais do Cebraspe, e alguns foram elaborados pelo laboratório (a origem aparece em cada item). A Cesgranrio, banca da SEFAZ-BA, não usa esse formato; por isso esses itens ficam fora do simulado. O gabarito aparece a cada item.</p>
+            <div class="trilha-header-selector" style="margin-bottom: 24px;">
+              <button class="trilha-selector-btn active" id="btn-treino-ce-ti" onclick="iniciarTreinoCE('ti')">
+                <i class="fa-solid fa-laptop-code"></i> Auditor TI
+              </button>
+              <button class="trilha-selector-btn" id="btn-treino-ce-general" onclick="iniciarTreinoCE('general')">
+                <i class="fa-solid fa-scale-balanced"></i> Agente de Tributos
+              </button>
+            </div>
+            <div class="quiz-question-card" id="treino-ce-card"></div>
           </div>
         </section>
 

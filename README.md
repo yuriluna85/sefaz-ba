@@ -39,6 +39,29 @@ Para iniciar o painel localmente:
 
 ## Log de Atualizações
 
+### 04/12/2026 - Versão 2.20.1
+- Removida a questão duplicada do BNDES 2024 (Ciências Contábeis, questão 53), importada nos lotes B1 e B11. A versão do lote B1 permanece e passa a valer também para o cargo de Agente de Tributos.
+- O banco passa a ter 615 questões, das quais 213 são reais da Cesgranrio.
+
+### 01/12/2026 a 03/12/2026 - Versão 2.20.0 (modo Cesgranrio, PLANO_MODO_CESGRANRIO.md)
+- Fase A: perfil da banca em `dados/perfil_cesgranrio.md` (formato das questões, ordem das alternativas, distribuição das letras do gabarito e estratégia de chute), com base nos cadernos e gabaritos oficiais do CNU 2024 e do BNDES 2024.
+- Fase B: lotes B1 a B12 de questões reais da Cesgranrio, todas com gabarito oficial conferido por script e justificativa por alternativa. O banco passou de 432 para 616 questões, das quais 214 são reais da banca.
+- Fase C:
+  - o simulado da SEFAZ-BA usa só questões de cinco alternativas, no modo "Padrão Cesgranrio (reais primeiro)", com as alternativas na ordem original;
+  - o resultado mostra o desempenho por banca de origem e as letras do gabarito;
+  - nova página "Treino Certo/Errado";
+  - nova suíte `testar_modo_cesgranrio.py`.
+- Fase D: 15 discursivas reais da Cesgranrio (BNDES 2024 e CNU 2024) com o padrão de resposta oficial. A tela de discursivas aceita os três formatos de dados do banco. Nova suíte `testar_discursivas.py`.
+- Fase E: as 21 apostilas foram revisadas, com a seção "Como a Cesgranrio cobra", correções conferidas nas normas e PDFs regenerados. Relatórios `dados/auditoria_apostilas/24` a `44`.
+- 03/12/2026, layout no celular (até 900 px):
+  - o cabeçalho (título, seletor de concurso e selo da banca) passa a quebrar em linhas, em vez de sobrepor o menu e o conteúdo;
+  - a barra A+, A- e Contraste desce para o canto inferior esquerdo, liberando o logotipo e o cabeçalho;
+  - foi reservado espaço no fim da página para ela, e o aviso de conquista subiu para não ficar por baixo;
+  - conferido em 360, 414 e 768 px, sem rolagem horizontal; desktop inalterado.
+
+### 09/10/2026
+- **09/10/2026**: acrescentadas ao `.gitignore` as linhas do `.env` (chaves de API), que não estavam listadas.
+
 ### 07/10/2026 - Versão 2.19.0
 - Banca definida: Fundação Cesgranrio (22/09/2026). Painel Geral atualizado (apresentação, pílula de status, contagem regressiva para o edital previsto até 31/10/2026, linha do tempo) e novo card "Banca e Calendário", exibido só no certame SEFAZ-BA, com marcos e perfil de cobrança da banca; número de questões, pesos e discursiva ficam como "[aguardando edital]".
 - Rótulos de vagas: Agente de Tributos "Qualquer Graduação"; Auditor "TI e outra área" (segunda área ainda não confirmada para 2026).
